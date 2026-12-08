@@ -1,0 +1,180 @@
+
+/* GENERAL PAGE */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fff8f0;
+    color: #333;
+    margin: 0;
+}
+
+/* HEADER */
+header {
+    background-color: #2c1810;
+    padding: 20px 8%;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.Brand {
+    color: #e67e22;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.topbar nav {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.topbar nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.topbar nav a:hover {
+    color: #e67e22;
+}
+
+/* INTRODUCTION */
+body > p {
+    text-align: center;
+    font-size: 19px;
+    color: #666;
+    margin: 35px 10px;
+}
+
+/* FOOD PRODUCTS */
+.products,
+.drinks,
+.snacks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    padding: 30px 7%;
+}
+
+/* SECTION HEADINGS */
+.drinks h5,
+.snacks h5 {
+    width: 100%;
+    text-align: center;
+    color: #d35400;
+    font-size: 30px;
+    margin: 10px 0 20px;
+    letter-spacing: 2px;
+}
+
+/* PRODUCT CARDS */
+.product,
+.drink,
+.snack {
+    background-color: white;
+    width: 240px;
+    padding: 18px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+    align-self: flex-start;
+}
+
+.product:hover,
+.drink:hover,
+.snack:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* PRODUCT IMAGES */
+.product img,
+.drink img,
+.snack img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 9px;
+    margin-bottom: 12px;
+}
+
+/* PRODUCT NAMES */
+.product h3,
+.drink h3,
+.snack h3 {
+    color: #2c1810;
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+/* PRICES */
+.price {
+    color: #d35400;
+    font-size: 19px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+/* ORDER BUTTON */
+.order {
+    background-color: #d35400;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.order:hover {
+    background-color: #a04000;
+}
+
+/* BOTTLED WATER LIST */
+.drink ul {
+    text-align: left;
+    line-height: 2;
+    color: #555;
+    padding-left: 25px;
+}
+
+.drink strong {
+    color: #2c1810;
+}
+
+/* MOBILE RESPONSIVENESS */
+@media screen and (max-width: 650px) {
+    .topbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .topbar nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .products,
+    .drinks,
+    .snacks {
+        padding: 20px 5%;
+        gap: 18px;
+    }
+
+    .product,
+    .drink,
+    .snack {
+        width: 100%;
+        max-width: 350px;
+    }
+}

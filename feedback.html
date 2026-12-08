@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Feedback</title>
+    <link rel="stylesheet" href="all.css">
+    <link rel="icon" type="image/x-icon" href="LOGO.png">
+
+    <style>
+        body {
+            background: #f4f4f4;
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        .feedback-container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        .feedback-container h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        .feedback-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .feedback-card h3 {
+            color: #2563eb;
+        }
+
+        .feedback-card p {
+            color: #444;
+            line-height: 1.6;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background: #991b1b;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #777;
+            padding: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="topbar">
+            <div class="Brand">CUSTOMER FEEDBACK</div>
+
+            <nav>
+                <a href="index.html">Home Page</a>
+                <a href="product.html">Products</a>
+                <a href="about.html">About</a>
+                <a href="contacts.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="feedback-container">
+
+        <h2>Customer Messages</h2>
+
+        <div id="feedbackList"></div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Enny Delicious Delica. All Rights Reserved.</p>
+    </footer>
+
+    <!-- <script>
+
+        function displayFeedback() {
+
+            let messages = JSON.parse(localStorage.getItem("feedback")) || [];
+
+            let feedbackList = document.getElementById("feedbackList");
+
+            feedbackList.innerHTML = "";
+
+            if (messages.length === 0) {
+
+                feedbackList.innerHTML =
+                    '<p class="empty-message">No customer messages yet.</p>';
+
+                return;
+            }
+
+            messages.forEach(function(feedback, index) {
+
+                let card = document.createElement("div");
+
+                card.className = "feedback-card";
+
+                let heading = document.createElement("h3");
+                heading.textContent = feedback.subject;
+
+                let name = document.createElement("p");
+                name.textContent = "Name: " + feedback.name;
+
+                let email = document.createElement("p");
+                email.textContent = "Email: " + feedback.email;
+
+                let message = document.createElement("p");
+                message.textContent = "Message: " + feedback.message;
+
+                let date = document.createElement("p");
+                date.textContent = "Date: " + feedback.date;
+
+                let deleteButton = document.createElement("button");
+                deleteButton.textContent = "Delete Message";
+                deleteButton.className = "delete-btn";
+
+                deleteButton.onclick = function() {
+                    deleteFeedback(index);
+                };
+
+                card.appendChild(heading);
+                card.appendChild(name);
+                card.appendChild(email);
+                card.appendChild(message);
+                card.appendChild(date);
+                card.appendChild(deleteButton);
+
+                feedbackList.appendChild(card);
+
+            });
+        }
+
+        function deleteFeedback(index) {
+
+            if (confirm("Are you sure you want to delete this message?")) {
+
+                let messages = JSON.parse(localStorage.getItem("feedback")) || [];
+
+                messages.splice(index, 1);
+
+                localStorage.setItem("feedback", JSON.stringify(messages));
+
+                displayFeedback();
+            }
+        }
+
+        displayFeedback();
+
+    </script> -->
+
+</body>
+</html>
