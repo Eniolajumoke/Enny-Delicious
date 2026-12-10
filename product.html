@@ -255,7 +255,28 @@
         <p>&copy; 2026 Enny Delicious Delica. All Rights Reserved.</p>
      </footer>
 
-    <script>
+    <script type="module">
+
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+        import {
+            addDoc,
+            collection,
+            getFirestore,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAEMQEj78n1SA-9KJpsm3pCpjWmrbtZoKs",
+            authDomain: "enny-delicious.firebaseapp.com",
+            projectId: "enny-delicious",
+            storageBucket: "enny-delicious.firebasestorage.app",
+            messagingSenderId: "993248957848",
+            appId: "1:993248957848:web:c446803aec23e3bce287ed",
+            measurementId: "G-35Z49BSHVR"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
 
         let selectedProduct = "";
         let selectedPrice = 0;
@@ -319,7 +340,7 @@
 
         // SAVE CUSTOMER ORDER
 
-        orderForm.addEventListener("submit", function(event) {
+        orderForm.addEventListener("submit", async function(event) {
             event.preventDefault();
             let quantity = Number(quantityInput.value);
               if (!Number.isInteger(quantity) || quantity < 1) {
@@ -327,7 +348,6 @@
                 return;
             }
             let order = {
-
                 id: Date.now(),
                 name: document.getElementById("customerName").value.trim(),
                  phone: document.getElementById("customerPhone").value.trim(),
@@ -337,20 +357,29 @@
                  total: selectedPrice * quantity,
                  address: document.getElementById("address").value.trim(),
                  instructions: document.getElementById("instructions").value.trim(),
-                 date: new Date().toLocaleString()
-                
+                 date: new Date().toLocaleString(),
+                 status: "Pending"
             };
-            
-            let orders = JSON.parse(localStorage.getItem("orders")) || [];
-             orders.push(order);
-             localStorage.setItem("orders", JSON.stringify(orders));
-             document.getElementById("orderMessage").textContent =
-              "Your order has been submitted successfully!";
-               orderForm.reset();
+
+            try {
+                await addDoc(collection(db, "orders"), {
+                    ...order,
+                    createdAt: serverTimestamp()
+                });
+            } catch (error) {
+                console.error("Could not save order to Firebase:", error);
+                let orders = JSON.parse(localStorage.getItem("orders")) || [];
+                orders.push(order);
+                localStorage.setItem("orders", JSON.stringify(orders));
+            }
+
+            document.getElementById("orderMessage").textContent =
+                "Your order has been submitted successfully!";
+            orderForm.reset();
             document.getElementById("totalAmount").textContent = "0";
-             setTimeout(function() {
-             overlay.style.display = "none";
-             }, 1500);
+            setTimeout(function() {
+                overlay.style.display = "none";
+            }, 1500);
 
         });
 
