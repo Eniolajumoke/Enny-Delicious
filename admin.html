@@ -248,6 +248,7 @@
 
         }
 
+        window.showSection = showSection;
 
         // DISPLAY CUSTOMER ORDERS
 
@@ -357,9 +358,11 @@
 
         // DISPLAY CUSTOMER FEEDBACK
 
-        function displayFeedback() {
+        function displayFeedback(messages) {
 
-            let messages = JSON.parse(localStorage.getItem("feedback")) || [];
+            if (!messages) {
+                messages = JSON.parse(localStorage.getItem("feedback")) || [];
+            }
 
             let feedbackList = document.getElementById("feedbackList");
 
@@ -412,7 +415,7 @@
                 deleteButton.className = "delete-btn";
 
                 deleteButton.onclick = function() {
-                    deleteFeedback(index);
+                    deleteFeedback(feedback, index);
                 };
 
                 card.appendChild(deleteButton);
@@ -426,18 +429,22 @@
 
         // DELETE CUSTOMER FEEDBACK
 
-        function deleteFeedback(index) {
+        async function deleteFeedback(feedback, index) {
 
             if (confirm("Are you sure you want to delete this feedback?")) {
-
-                let messages = JSON.parse(localStorage.getItem("feedback")) || [];
-
-                messages.splice(index, 1);
-
-                localStorage.setItem("feedback", JSON.stringify(messages));
-
-                displayFeedback();
-
+                if (feedback._docId) {
+                    try {
+                        await deleteDoc(doc(db, "feedback", feedback._docId));
+                    } catch (error) {
+                        console.error("Could not delete Firebase feedback:", error);
+                        alert("The feedback could not be deleted. Please try again.");
+                    }
+                } else {
+                    let messages = JSON.parse(localStorage.getItem("feedback")) || [];
+                    messages.splice(index, 1);
+                    localStorage.setItem("feedback", JSON.stringify(messages));
+                    displayFeedback();
+                }
             }
 
         }
@@ -450,6 +457,7 @@
 
         }
 
+        window.refreshDashboard = refreshDashboard;
 
         // LOAD DASHBOARD DATA
 
@@ -465,6 +473,20 @@
         }, function(error) {
             console.error("Could not load Firebase orders:", error);
             displayOrders();
+        });
+
+        onSnapshot(collection(db, "feedback"), function(snapshot) {
+            const messages = snapshot.docs.map(function(documentSnapshot) {
+                return {
+                    _docId: documentSnapshot.id,
+                    ...documentSnapshot.data()
+                };
+            });
+
+            displayFeedback(messages);
+        }, function(error) {
+            console.error("Could not load Firebase feedback:", error);
+            displayFeedback();
         });
 
         refreshDashboard();

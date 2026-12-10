@@ -80,41 +80,15 @@
     </footer>
 
 
-<!-- <script>
-document.getElementById("contactForm").addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    let feedback = {
-        name: document.getElementById("name").value,
-        email: document.getElementById("email").value,
-        subject: document.getElementById("subject").value,
-        message: document.getElementById("message").value,
-        date: new Date().toLocaleString()
-    };
-
-    let messages = JSON.parse(localStorage.getItem("feedback")) || [];
-
-    messages.push(feedback);
-
-    localStorage.setItem("feedback", JSON.stringify(messages));
-
-    document.getElementById("successMessage").textContent =
-        "Your message has been submitted successfully!";
-
-    document.getElementById("contactForm").reset();
-
-});
-</script> -->
 <script type="module">
-  // Import the functions you need from the SDKs you need
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
+  import {
+    addDoc,
+    collection,
+    getFirestore,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
   const firebaseConfig = {
     apiKey: "AIzaSyAEMQEj78n1SA-9KJpsm3pCpjWmrbtZoKs",
     authDomain: "enny-delicious.firebaseapp.com",
@@ -125,9 +99,48 @@ document.getElementById("contactForm").addEventListener("submit", function(event
     measurementId: "G-35Z49BSHVR"
   };
 
-  // Initialize Firebase
   const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
+  const db = getFirestore(app);
+  const contactForm = document.getElementById("contactForm");
+  const submitButton = contactForm.querySelector("button[type='submit']");
+
+  contactForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const feedback = {
+      name: document.getElementById("name").value.trim(),
+      email: document.getElementById("email").value.trim(),
+      subject: document.getElementById("subject").value.trim(),
+      message: document.getElementById("message").value.trim(),
+      date: new Date().toLocaleString()
+    };
+
+    if (!feedback.name || !feedback.email || !feedback.subject || !feedback.message) {
+      document.getElementById("successMessage").textContent =
+        "Please complete all feedback fields.";
+      return;
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Sending...";
+
+    const messages = JSON.parse(localStorage.getItem("feedback")) || [];
+    messages.push(feedback);
+    localStorage.setItem("feedback", JSON.stringify(messages));
+
+    document.getElementById("successMessage").textContent =
+      "Your message has been submitted successfully!";
+    contactForm.reset();
+    submitButton.disabled = false;
+    submitButton.textContent = "Send Message";
+
+    addDoc(collection(db, "feedback"), {
+      ...feedback,
+      createdAt: serverTimestamp()
+    }).catch(function(error) {
+      console.error("Could not sync feedback to Firebase:", error);
+    });
+  });
 </script>
 </body>
 </html>
