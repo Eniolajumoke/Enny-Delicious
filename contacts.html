@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="all.css">
+    <link rel="icon" type="image/x-icon" href="LOGO.png">
+</head>
+<body>
+    <!-- <style>
+      body {
+         background-image: url("food9.png");
+         background-size: cover;
+         background-position: center;
+         background-repeat: no-repeat;
+         background-attachment: fixed;
+         /* opacity: 0.5; */
+         }
+    </style> -->
+   <header>
+   <div class="topbar">
+        <div class="Brand">CONTACT US</div>
+         <nav>
+                <a href="index.html">Home</a>
+                <!-- <a href="services.html">Sersvices</a> -->
+                <a href="product.html">Products</a>
+                <a href="about.html">About</a>
+                <a href="contacts.html">Contact</a>
+            </nav>
+    </div>
+   </header>
+    <section class="contact">
+        <h2>Contact Us</h2>
+        <p>We would love to hear from you! Contact us for enquiries,
+        reservations and food orders.</p>
+
+        <div class="contact-info">
+            <h3>Get In Touch</h3>
+            <p><strong>Phone:</strong> +234 812 183 9472</p>
+            <p><strong>Email:</strong> ennydelicious@gmail.com</p>
+            <p><strong>Address:</strong> 123 Food Street, 
+                Delicious City</p>
+            <p><strong>Opening Hours:</strong> Monday - Saturday, 8am - 9pm</p>
+        </div>
+
+        <div class="contact-form">
+            <h3>Send Us a Message</h3>
+
+            <form id="contactForm">
+                <label>Full Name:</label>
+                <input type="text" id="name">
+
+                <label>Email Address:</label>
+                <input type="email" id="email">
+
+                <label>Subject:</label>
+                <input type="text" id="subject">
+
+                <label>Message:</label>
+                <textarea rows="5" id="message"></textarea>
+        
+
+         <button type="submit">Send Message</button>
+        </div>
+    </form>
+    </section>
+   <p id="successMessage">Registration successful!</p>
+  </div>
+ <footer>
+
+        <h3>Enny Delicious Delica</h3>
+
+        <p>Good Food, Great Mood!</p>
+
+        <p>Thank you for choosing us.</p>
+
+        <p>&copy; 2026 Enny Delicious Delica. All Rights Reserved.</p>
+
+    </footer>
+
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import {
+    addDoc,
+    collection,
+    getFirestore,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAEMQEj78n1SA-9KJpsm3pCpjWmrbtZoKs",
+    authDomain: "enny-delicious.firebaseapp.com",
+    projectId: "enny-delicious",
+    storageBucket: "enny-delicious.firebasestorage.app",
+    messagingSenderId: "993248957848",
+    appId: "1:993248957848:web:c446803aec23e3bce287ed",
+    measurementId: "G-35Z49BSHVR"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const contactForm = document.getElementById("contactForm");
+  const submitButton = contactForm.querySelector("button[type='submit']");
+
+  contactForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const feedback = {
+      name: document.getElementById("name").value.trim(),
+      email: document.getElementById("email").value.trim(),
+      subject: document.getElementById("subject").value.trim(),
+      message: document.getElementById("message").value.trim(),
+      date: new Date().toLocaleString()
+    };
+
+    if (!feedback.name || !feedback.email || !feedback.subject || !feedback.message) {
+      document.getElementById("successMessage").textContent =
+        "Please complete all feedback fields.";
+      return;
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Sending...";
+
+    const messages = JSON.parse(localStorage.getItem("feedback")) || [];
+    messages.push(feedback);
+    localStorage.setItem("feedback", JSON.stringify(messages));
+
+    document.getElementById("successMessage").textContent =
+      "Your message has been submitted successfully!";
+    contactForm.reset();
+    submitButton.disabled = false;
+    submitButton.textContent = "Send Message";
+
+    addDoc(collection(db, "feedback"), {
+      ...feedback,
+      createdAt: serverTimestamp()
+    }).catch(function(error) {
+      console.error("Could not sync feedback to Firebase:", error);
+    });
+  });
+</script>
+</body>
+</html>

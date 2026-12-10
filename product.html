@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+
+    <link rel="stylesheet" href="product.css">
+    <link rel="icon" type="image/x-icon" href="LOGO.png">
+
+    <style>
+        /* Order form overlay */
+        .order-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+            padding: 20px 0;
+            box-sizing: border-box;
+        }
+
+        .order-form {
+            background: white;
+            width: 90%;
+            max-width: 500px;
+            padding: 25px;
+            border-radius: 10px;
+            box-sizing: border-box;
+            margin: auto;
+        }
+
+        .order-form h2 {
+            text-align: center;
+            color: #198754;
+        }
+
+        .order-form label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        .order-form input,
+        .order-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .selected-food {
+            background: #f0f0f0;
+            padding: 12px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .submit-order {
+            width: 100%;
+            padding: 13px;
+            margin-top: 18px;
+            background: #198754;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .close-order {
+            float: right;
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 7px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .order-message {
+            text-align: center;
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="topbar">
+            <div class="Brand">OUR PRODUCTS</div>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="product.html">Products</a>
+                <a href="about.html">About</a>
+                <a href="contacts.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <p>Explore our delicious and freshly prepared meals</p>
+
+    <div class="products">
+
+        <div class="product">
+            <img src="food8.png" alt="Semo and Vegetables Soup" width="200" height="200" loading="lazy">
+            <h3>Semo and Vegetables Soup with assorted meat</h3>
+            <p class="price">Price: #3,500</p>
+            <button type="button" class="order">Order Now</button>
+        </div>
+
+        <div class="product">
+            <img src="food2.png" alt="Spaghetti Bolognese" width="200" height="200" loading="lazy">
+            <h3>Spaghetti Bolognese</h3>
+            <p class="price">Price: #5,500</p>
+            <button type="button" class="order">Order Now</button>
+        </div>
+
+        <div class="product">
+            <img src="food3.png" alt="Grilled Chicken Salad" width="200" height="200" loading="lazy">
+            <h3>Grilled Chicken Salad</h3>
+            <p class="price">Price: #7,000</p>
+            <button type="button" class="order">Order Now</button>
+        </div>
+
+        <div class="product">
+            <img src="food5.png" alt="Pounded Yam with Egusi Soup" width="200" height="200" loading="lazy">
+            <h3>Pounded Yam with Egusi Soup</h3>
+            <p class="price">Price: #7,000</p>
+            <button type="button" class="order">Order Now</button>
+        </div>
+
+    </div>
+
+    <div class="drinks">
+
+        <h5>DRINKS</h5>
+
+        <div class="drink">
+            <img src="softdrink1.png" alt="Fanta" width="200" height="200" loading="lazy">
+            <h3>Fanta</h3>
+            <p class="price">Price: #600</p>
+            <button type="button" class="order">Order Now</button>
+        </div>
+
+        <div class="drink">
+            <img src="softdrink5.png" alt="Coca cola" width="200" height="200" loading="lazy">
+            <h3>Coca cola</h3>
+            <p class="price">Price: #800</p>
+            <button type="button" class="order">Order Now</button>
+        </div>
+
+        <div class="drink">
+            <h3>Bottled Water</h3>
+            <img src="bottled water.jpg" alt="Bottled Water" width="100%" height="auto" loading="lazy">
+            <p class="price">Price: #300</p>
+            <button type="button" class="order">Order Now</button>
+        </div>
+
+    </div>
+
+    <div class="snacks">
+
+        <h5>SNACKS</h5>
+
+        <div class="snack">
+            <img src="snacks2.jpg" alt="Samosas and Spring Rolls" width="200" height="200" loading="lazy">
+            <h3>Samosas And Spring Rolls</h3>
+            <p class="price">Price: #3,500</p>
+            <button type="button" class="order">Order Now</button>
+        </div>
+
+        <div class="snack">
+            <img src="snack3.jpg" alt="Meat Pie" width="200" height="200" loading="lazy">
+            <h3>Meat Pie</h3>
+            <p class="price">Price: #5,500</p>
+            <button type="button" class="order">Order Now</button>
+        </div>
+
+        <div class="snack">
+            <img src="snack4.jpg" alt="Burger" width="200" height="200" loading="lazy">
+            <h3>Burger</h3>
+            <p class="price">Price: #6,500</p>
+            <button type="button" class="order">Order Now</button>
+        </div>
+
+    </div>
+
+    <!-- CUSTOMER ORDER FORM -->
+
+    <div class="order-overlay" id="orderOverlay">
+
+        <div class="order-form">
+
+            <button type="button" class="close-order" id="closeOrder">Close</button>
+
+            <h2>Place Your Order</h2>
+
+            <div class="selected-food">
+                <p><strong>Food:</strong> <span id="selectedFood"></span></p>
+                <p><strong>Unit Price:</strong> ₦<span id="selectedPrice"></span></p>
+            </div>
+
+            <form id="orderForm">
+
+                <label>Full Name:</label>
+                <input type="text" id="customerName"
+                       placeholder="Enter your full name" required>
+
+                <label>Phone Number:</label>
+                <input type="tel" id="customerPhone"
+                       placeholder="Enter your phone number" required>
+
+                <label>Quantity:</label>
+                <input type="number" id="quantity"
+                       min="1" value="1" required>
+
+                <label>Delivery Address:</label>
+                <textarea id="address" rows="3"
+                          placeholder="Enter your delivery address"
+                          required></textarea>
+
+                <label>Additional Instructions:</label>
+                <textarea id="instructions" rows="3"
+                          placeholder="Any special instructions?"></textarea>
+
+                <p><strong>Total Amount: ₦<span id="totalAmount">0</span></strong></p>
+
+                <button type="submit" class="submit-order">
+                    Submit Order
+                </button>
+
+                <p id="orderMessage" class="order-message"></p>
+
+            </form>
+
+        </div>
+    </div>
+
+     <footer>
+        <h3>Enny Delicious Delica</h3>
+        <p>Good Food, Great Mood!</p>
+        <p>Thank you for choosing us.</p>
+        <p>&copy; 2026 Enny Delicious Delica. All Rights Reserved.</p>
+     </footer>
+
+    <script type="module">
+
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+        import {
+            addDoc,
+            collection,
+            getFirestore,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAEMQEj78n1SA-9KJpsm3pCpjWmrbtZoKs",
+            authDomain: "enny-delicious.firebaseapp.com",
+            projectId: "enny-delicious",
+            storageBucket: "enny-delicious.firebasestorage.app",
+            messagingSenderId: "993248957848",
+            appId: "1:993248957848:web:c446803aec23e3bce287ed",
+            measurementId: "G-35Z49BSHVR"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        let selectedProduct = "";
+        let selectedPrice = 0;
+
+        const overlay = document.getElementById("orderOverlay");
+        const orderForm = document.getElementById("orderForm");
+        const quantityInput = document.getElementById("quantity");
+
+        // OPEN ORDER FORM
+
+        document.querySelectorAll(".order").forEach(function(button) {
+
+            button.addEventListener("click", function() {
+
+                let product = button.parentElement;
+
+                selectedProduct = product.querySelector("h3").textContent;
+
+                let priceText = product.querySelector(".price").textContent;
+
+                selectedPrice = Number(priceText.replace(/[^0-9]/g, ""));
+
+                document.getElementById("selectedFood").textContent = selectedProduct;
+
+                document.getElementById("selectedPrice").textContent =
+                    selectedPrice.toLocaleString("en-NG");
+
+                quantityInput.value = 1;
+
+                document.getElementById("totalAmount").textContent =
+                    selectedPrice.toLocaleString("en-NG");
+
+                document.getElementById("orderMessage").textContent = "";
+
+                overlay.style.display = "flex";
+
+            });
+
+        });
+
+        // CLOSE ORDER FORM
+
+        document.getElementById("closeOrder").addEventListener("click", function() {
+
+            overlay.style.display = "none";
+
+        });
+
+        // CALCULATE TOTAL PRICE
+
+        quantityInput.addEventListener("input", function() {
+
+            let quantity = Number(quantityInput.value);
+
+            let total = selectedPrice * quantity;
+
+            document.getElementById("totalAmount").textContent =
+                total.toLocaleString("en-NG");
+
+        });
+
+        // SAVE CUSTOMER ORDER
+
+        orderForm.addEventListener("submit", async function(event) {
+            event.preventDefault();
+            let quantity = Number(quantityInput.value);
+              if (!Number.isInteger(quantity) || quantity < 1) {
+                alert("Please enter a valid quantity.");
+                return;
+            }
+            let order = {
+                id: Date.now(),
+                name: document.getElementById("customerName").value.trim(),
+                 phone: document.getElementById("customerPhone").value.trim(),
+                 food: selectedProduct,
+                 price: selectedPrice,
+                 quantity: quantity,
+                 total: selectedPrice * quantity,
+                 address: document.getElementById("address").value.trim(),
+                 instructions: document.getElementById("instructions").value.trim(),
+                 date: new Date().toLocaleString(),
+                 status: "Pending"
+            };
+
+            const submitButton = orderForm.querySelector(".submit-order");
+            submitButton.disabled = true;
+            submitButton.textContent = "Submitting...";
+
+            let orders = JSON.parse(localStorage.getItem("orders")) || [];
+            orders.push(order);
+            localStorage.setItem("orders", JSON.stringify(orders));
+
+            document.getElementById("orderMessage").textContent =
+                "Your order has been submitted successfully!";
+            orderForm.reset();
+            document.getElementById("totalAmount").textContent = "0";
+            submitButton.disabled = false;
+            submitButton.textContent = "Submit Order";
+            setTimeout(function() {
+                overlay.style.display = "none";
+            }, 500);
+
+            addDoc(collection(db, "orders"), {
+                ...order,
+                createdAt: serverTimestamp()
+            }).catch(function(error) {
+                console.error("Could not sync order to Firebase:", error);
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
