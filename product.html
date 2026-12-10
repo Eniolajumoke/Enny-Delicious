@@ -365,22 +365,9 @@
             submitButton.disabled = true;
             submitButton.textContent = "Submitting...";
 
-            try {
-                await addDoc(collection(db, "orders"), {
-                    ...order,
-                    createdAt: serverTimestamp()
-                });
-            } catch (error) {
-                console.error("Could not save order to Firebase:", error);
-                let orders = JSON.parse(localStorage.getItem("orders")) || [];
-                orders.push(order);
-                localStorage.setItem("orders", JSON.stringify(orders));
-                document.getElementById("orderMessage").textContent =
-                    "Your order was saved locally but could not be sent to the dashboard.";
-                submitButton.disabled = false;
-                submitButton.textContent = "Submit Order";
-                return;
-            }
+            let orders = JSON.parse(localStorage.getItem("orders")) || [];
+            orders.push(order);
+            localStorage.setItem("orders", JSON.stringify(orders));
 
             document.getElementById("orderMessage").textContent =
                 "Your order has been submitted successfully!";
@@ -390,7 +377,14 @@
             submitButton.textContent = "Submit Order";
             setTimeout(function() {
                 overlay.style.display = "none";
-            }, 1500);
+            }, 500);
+
+            addDoc(collection(db, "orders"), {
+                ...order,
+                createdAt: serverTimestamp()
+            }).catch(function(error) {
+                console.error("Could not sync order to Firebase:", error);
+            });
 
         });
 
