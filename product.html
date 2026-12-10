@@ -361,6 +361,10 @@
                  status: "Pending"
             };
 
+            const submitButton = orderForm.querySelector(".submit-order");
+            submitButton.disabled = true;
+            submitButton.textContent = "Submitting...";
+
             try {
                 await addDoc(collection(db, "orders"), {
                     ...order,
@@ -371,12 +375,19 @@
                 let orders = JSON.parse(localStorage.getItem("orders")) || [];
                 orders.push(order);
                 localStorage.setItem("orders", JSON.stringify(orders));
+                document.getElementById("orderMessage").textContent =
+                    "Your order was saved locally but could not be sent to the dashboard.";
+                submitButton.disabled = false;
+                submitButton.textContent = "Submit Order";
+                return;
             }
 
             document.getElementById("orderMessage").textContent =
                 "Your order has been submitted successfully!";
             orderForm.reset();
             document.getElementById("totalAmount").textContent = "0";
+            submitButton.disabled = false;
+            submitButton.textContent = "Submit Order";
             setTimeout(function() {
                 overlay.style.display = "none";
             }, 1500);
