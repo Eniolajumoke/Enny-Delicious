@@ -151,6 +151,23 @@ body > p {
 .drink strong {
     color: #2c1810;
 }
+footer {
+    background-color: #3b1f0f;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+footer h3 {
+    color: #ff9f1c;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+footer p {
+    margin: 8px 0;
+    color: #eee;
+}
 
 /* MOBILE RESPONSIVENESS */
 @media screen and (max-width: 650px) {
@@ -177,4 +194,5 @@ body > p {
         width: 100%;
         max-width: 350px;
     }
+    
 }
